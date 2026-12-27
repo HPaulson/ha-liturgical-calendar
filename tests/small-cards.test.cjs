@@ -68,7 +68,12 @@ test("picker entries opt into real previews and expose stub configurations", () 
     const Card = cards.get(entry.type);
     assert.equal(typeof Card.getStubConfig, "function");
     assert.ok(Card.getStubConfig({states:{}}));
-    assert.equal(Card.getStubConfig({states:{"sensor.today":{attributes:{calendar_kind:"nation"}}}}).entity,
+    assert.equal(Card.getStubConfig({states:{"sensor.today":{attributes:{calendar_kind:"nation",readings:{gospel:"Luke 2:22-40"}}}}}).entity,
       "sensor.today", entry.type);
   }
+});
+
+test("readings picker uses an example when a calendar has no references", () => {
+  const Card = cards.get("liturgical-readings-card");
+  assert.equal(Card.getStubConfig({states:{"sensor.today":{attributes:{calendar_kind:"nation"}}}}).entity, undefined);
 });
