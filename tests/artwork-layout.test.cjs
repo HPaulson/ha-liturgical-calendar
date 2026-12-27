@@ -34,7 +34,11 @@ test("extreme proportions and missing dimensions preserve the composition", () =
 });
 
 test("narrow panels frame a selected face in a landscape painting", () => {
-  const crop = Card.artworkPlacement(1200,800,384,480,{x:.75,y:.4,left:.68,right:.82,top:.3,bottom:.5});
+  const crop = Card.artworkPlacement(1000,900,900,900,{x:.75,y:.4,left:.68,right:.82,top:.3,bottom:.5});
   assert.equal(crop.contain,false);
   assert.match(crop.position,/%/);
+});
+
+test("wide paintings retain their composition in narrow panels", () => {
+  assert.equal(Card.artworkPlacement(1200,800,384,480,{x:.75,y:.4,left:.68,right:.82,top:.3,bottom:.5}).contain, true);
 });

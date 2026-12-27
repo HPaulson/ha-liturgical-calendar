@@ -35,15 +35,15 @@ Use `custom:liturgical-day-card` as the card type.
 
 **Compact**
 
-![Compact card](screenshots/live-compact-card.jpg)
+![Compact card](screenshots/card-compact.png)
 
 **Season**
 
-![Season card](screenshots/live-season-card.jpg)
+![Season card](screenshots/card-season.png)
 
 **Artwork**
 
-![Artwork card](screenshots/live-artwork-card.jpg)
+![Artwork card](screenshots/card-artwork.png)
 
 ## Interactive preview
 

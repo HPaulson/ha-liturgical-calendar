@@ -57,15 +57,15 @@ choose a layout.
 
 **Compact**
 
-![Compact card](screenshots/live-compact-card.jpg)
+![Compact card](screenshots/card-compact.png)
 
 **Season**
 
-![Season card](screenshots/live-season-card.jpg)
+![Season card](screenshots/card-season.png)
 
 **Artwork**
 
-![Artwork card](screenshots/live-artwork-card.jpg)
+![Artwork card](screenshots/card-artwork.png)
 
 The card uses the same Today sensor as the clock. Add multiple cards if you
 want different layouts on different dashboards.
@@ -155,7 +155,9 @@ title, season, rank, colors and artwork metadata when available.
 ## Reading references and upcoming celebrations
 
 Add a **Liturgical Readings** card and choose your calendar's Today sensor.
-The card displays only references supplied by LitCal. You can also use
+The card displays available references. For the US national calendar, missing
+references are checked against the USCCB daily page and then the
+Catholic Readings API when the celebration matches. You can also use
 **First reading**, **Responsorial Psalm**, **Second reading**,
 **Gospel acclamation**, and **Gospel reading** sensors individually.
 A missing reference is unavailable, and a second reading is not expected

@@ -15,6 +15,7 @@ from .api import calendar_url, parse_calendar
 from .artwork_selection import allocate, allocate_alternates, load_artwork
 from .calendar_coverage import missing_dates
 from .year_cache import retain_years
+from .us_readings import async_readings
 from pathlib import Path
 from .const import DOMAIN
 
@@ -36,6 +37,7 @@ class LiturgicalCoordinator(DataUpdateCoordinator):
         self.artwork_catalog = None
         self._views = {}
         self._view_lock = asyncio.Lock()
+        self._reading_cache = {}
 
     async def _async_setup(self) -> None:
         """Load the last successful responses, if any."""
@@ -94,6 +96,28 @@ class LiturgicalCoordinator(DataUpdateCoordinator):
                 self._views.pop(next(iter(self._views)))
             return view
 
+    async def async_with_readings(self, view: dict, day: str) -> dict:
+        """Add US references when the calendar API leaves them empty."""
+        event = view["days"].get(day)
+        if (self.kind != "nation" or self.calendar_id.upper() != "US"
+                or not event or all((event.get("readings") or {}).get(k)
+                                    for k in ("first_reading", "gospel"))):
+            return view
+        key = (day, event.get("name", ""))
+        if key not in self._reading_cache:
+            refs = await async_readings(async_get_clientsession(self.hass), day, key[1])
+            if refs:
+                if len(self._reading_cache) >= 8:
+                    self._reading_cache.pop(next(iter(self._reading_cache)))
+                self._reading_cache[key] = refs
+        refs = self._reading_cache.get(key)
+        if not refs:
+            return view
+        # Keep the calendar API's own references when it supplies them.
+        merged = {**(refs.get("readings") or {}), **(event.get("readings") or {})}
+        return {**view, "days": {**view["days"], day: {
+            **event, **refs, "readings": merged, "gospel": merged.get("gospel", event.get("gospel", ""))}}}
+
     async def async_day(self, day: str) -> dict | None:
         """Read a date without changing the active Today sensor."""
         from datetime import date
@@ -102,11 +126,13 @@ class LiturgicalCoordinator(DataUpdateCoordinator):
         selected = date.fromisoformat(day)
         data = await self.async_get_year(selected.year)
         view = await self.async_calendar_view(data)
+        view = await self.async_with_readings(view, day)
         return day_attributes(day, view, self.artwork_catalog, self.years)
 
     async def _async_update_data(self) -> dict:
         data = await self.async_get_year(dt_util.now().year, refresh=True)
-        return await self.async_calendar_view(data)
+        view = await self.async_calendar_view(data)
+        return await self.async_with_readings(view, dt_util.now().date().isoformat())
 
     def today(self) -> dict | None:
         """Return today's celebration in the Home Assistant time zone."""

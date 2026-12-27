@@ -40,7 +40,9 @@ Today and `get_day` expose a `readings` object with any available
 `gospel_acclamation`, and `gospel` reference strings. Missing keys are
 normal. The top-level `gospel` field remains available for compatibility.
 When LitCal provides multiple Mass forms, the daytime form is selected
-when present. Other forms can have different readings.
+when present. Other forms can have different readings. For US national
+calendars, supplemental references include `readings_source` when available.
+The integration checks the date and celebration before using a supplement.
 
 `get_upcoming` accepts `entity_id`, `start_date`, `days` (1–90,
 default 7) and `min_grade` (0–7, default 0). Its response contains

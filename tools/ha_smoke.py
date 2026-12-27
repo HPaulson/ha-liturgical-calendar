@@ -11,6 +11,7 @@ from homeassistant.helpers import entity_registry as er, device_registry as dr, 
 from custom_components.liturgical_calendar.sensor import LiturgicalDetailSensor, DETAILS
 from custom_components.liturgical_calendar import async_setup
 from custom_components.liturgical_calendar.coordinator import LiturgicalCoordinator
+from custom_components.liturgical_calendar import coordinator as coordinator_module
 from custom_components.liturgical_calendar.artwork_selection import load_artwork
 from custom_components.liturgical_calendar.api import parse_calendar
 
@@ -25,6 +26,11 @@ async def main():
                         options={}, source="ignore", unique_id='nation:US',
                         discovery_keys=MappingProxyType({}), subentries_data=None)
     await hass.config_entries.async_add(entry)
+    # Keep the runtime smoke independent of network and zeroconf setup.
+    coordinator_module.async_get_clientsession = lambda _hass: None
+    async def fixture_readings(_session, _day, _name):
+        return None
+    coordinator_module.async_readings = fixture_readings
     coordinator = LiturgicalCoordinator(hass, entry)
     coordinator.artwork_catalog = load_artwork(ROOT/'custom_components/liturgical_calendar')
     with gzip.open(ROOT/'tests/fixtures/us-2028.json.gz','rt') as f:

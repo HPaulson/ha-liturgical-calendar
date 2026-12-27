@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3
+
+- Show previews in the card picker and improve card configuration.
+- Preserve artwork framing in the dynamic card.
+- Fill missing US reading references from matching USCCB or Catholic Readings API entries.
+
+
 ## 1.0.2
 
 - Refresh traditional artwork for major feasts and saints, with Commons attribution.
