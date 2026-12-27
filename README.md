@@ -113,19 +113,19 @@ layout: compact
 Use `layout: season` or `layout: artwork` for the other layouts. The
 **Liturgical Readings** card is another small option.
 
-The three layouts in Home Assistant
+The three layouts in an isolated Home Assistant dashboard
 
 **Compact**
 
-![Compact card](docs/screenshots/live-compact-card.jpg)
+![Compact card](docs/screenshots/card-compact.png)
 
 **Season**
 
-![Season card](docs/screenshots/live-season-card.jpg)
+![Season card](docs/screenshots/card-season.png)
 
 **Artwork**
 
-![Artwork card](docs/screenshots/live-artwork-card.jpg)
+![Artwork card](docs/screenshots/card-artwork.png)
 
 ### Clock and date preview
 
@@ -142,6 +142,8 @@ artwork_layout: faded
 ```
 
 The weather entity is optional. `hour_12: false` uses 24-hour time.
+
+![Liturgical clock in Home Assistant](docs/screenshots/card-clock.png)
 See [card options](docs/card-options.md) for other settings.
 
 ### Optional Dynamic Entity Card layout
@@ -154,12 +156,14 @@ entity: sensor.liturgical_calendar_us_today
 layout: hero
 ```
 
-The card uses [Dynamic Entity Card](https://github.com/HPaulson/ha-person-card)
+The card uses [Dynamic Entity Card](https://github.com/HPaulson/ha-dynamic-entity-card)
 when its frontend resource is installed. Otherwise it displays the built-in
 artwork card. Set `layout: compact` for a smaller card. No separate resource
 is required for the integration or its other cards. See the
 [custom YAML example](examples/dynamic-entity-card.yaml) to style Dynamic
 Entity Card directly.
+
+![Liturgical Dynamic Card in Home Assistant](docs/screenshots/card-dynamic.png)
 
 ### EchoLocal and wall displays
 
@@ -178,10 +182,11 @@ type: custom:liturgical-readings-card
 entity: sensor.liturgical_calendar_us_today
 ```
 
-The card links to the USCCB daily readings page for the US national calendar.
+The card links to the USCCB daily readings page for the US national calendar. When LitCal omits references, the US calendar checks the [USCCB daily page](https://bible.usccb.org/) for the matching date and celebration, then the [Catholic Readings API](https://github.com/cpbjr/catholic-readings-api) if needed.
+![Daily Mass readings in Home Assistant](docs/screenshots/card-readings.png)
+
 Set `usccb_link: false` to hide that link. The link opens the USCCB site,
-which may show different Mass options. The integration uses the references
-provided by LitCal and does not distribute scripture text. Some dates and
+which may show different Mass options. The integration displays references and does not distribute scripture text. Some dates and
 Mass forms have missing references. When the API supplies a daytime form,
 that form is used. Individual reading sensors are also available.
 

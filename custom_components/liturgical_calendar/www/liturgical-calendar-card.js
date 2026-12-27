@@ -1,4 +1,27 @@
 /* Liturgical Calendar card. Artwork is served by Home Assistant. */
+// The picker has no selected sensor in an unconfigured installation.
+const liturgicalPickerDay = {
+  state:"The Holy Family",
+  attributes:{
+    display_title:"The Holy Family", rank_label:"Feast · Example", grade:4,
+    season:"CHRISTMAS", season_label:"Christmas", colors:["white"],
+    readings:{first_reading:"Sirach 3:2–6, 12–14", responsorial_psalm:"Psalm 128:1–5",
+      second_reading:"Colossians 3:12–21", gospel_acclamation:"Colossians 3:15a, 16a",
+      gospel:"Matthew 2:13–15, 19–23"},
+    readings_source:"https://bible.usccb.org/bible/readings/122825.cfm",
+    date:"2026-12-27", calendar_kind:"nation", calendar_id:"US",
+    readings:{first_reading:"Sirach 3:2-6, 12-14", responsorial_psalm:"Psalm 128:1-2, 3, 4-5",
+      second_reading:"Colossians 3:12-21", gospel:"Luke 2:22-40"},
+    artwork:{url:"/liturgical_calendar_static/art/commons-review-holyfamily.webp",
+      title:"The Holy Family", artist:"Jean Bourdichon", width:734, height:1200,
+      source:"https://commons.wikimedia.org/wiki/File:Fol._159v_-_Joseph_Marie_et_l%27Enfant.jpg"}
+  }
+};
+function liturgicalCardState(card) {
+  return card.config?.entity
+    ? card._hass?.states?.[card.config.entity] || null
+    : liturgicalPickerDay;
+}
 class LiturgicalCalendarCard extends HTMLElement {
   constructor() {
     super();
@@ -6,7 +29,7 @@ class LiturgicalCalendarCard extends HTMLElement {
   }
 
   setConfig(config) {
-    if (!config.entity) throw new Error("A Liturgical Calendar Today sensor is required");
+    if (config.entity && !/^sensor\.[a-z0-9_]+$/.test(config.entity)) throw new Error("Select a Liturgical Calendar sensor");
     if (config.preview_date && !LiturgicalCalendarCard.validPreviewDate(config.preview_date))
       throw new Error("Preview date must be a valid YYYY-MM-DD before year 9999");
     this._previewSequence = (this._previewSequence || 0) + 1;
@@ -64,7 +87,7 @@ class LiturgicalCalendarCard extends HTMLElement {
   static getStubConfig(hass) {
     const entity = Object.keys(hass?.states || {}).find(id =>
       id.startsWith("sensor.") && hass.states[id].attributes?.calendar_kind !== undefined);
-    return { entity: entity || "sensor.liturgical_calendar_today", artwork_layout: "faded" };
+    return { ...(entity ? {entity} : {}), artwork_layout: "faded", height:"320px" };
   }
 
   // The action returns exactly the same attributes as the Today sensor.
@@ -280,6 +303,7 @@ class LiturgicalCalendarCard extends HTMLElement {
         .faded .choices { top:calc(100% + 6px); bottom:auto; left:auto; right:0; }
         .faded .tomorrow { left:auto; right:3%; top:35%; z-index:2; }
         @container (max-width:540px) {
+          .frame { height:var(--liturgical-card-height, auto); min-height:180px; aspect-ratio:16 / 10; }
           .faded .clock { font-size:clamp(24px,12cqw,64px); }
           .faded .date { font-size:clamp(14px,4.3cqw,26px); }
           .faded .season { font-size:clamp(14px,3.8cqw,23px); }
@@ -445,17 +469,20 @@ class LiturgicalCalendarCard extends HTMLElement {
     if (!this.config || !this.shadowRoot.querySelector(".frame")) return;
     this.updateClock();
     const root = this.shadowRoot;
-    const preview = !!this.config.preview_date;
+    const preview = !!this.config.preview_date && !!this.config.entity;
     if (preview) this.ensurePreview();
     const status = root.querySelector(".preview-status");
-    status.hidden = !preview;
-    if (preview) {
+    status.hidden = !preview && !!this.config.entity;
+    if (!this.config.entity) {
+      status.querySelector("span").textContent = "Example · select a Today sensor";
+      status.querySelector("button").hidden = true;
+    } else if (preview) {
       status.querySelector("span").textContent = this._previewError
         ? "Preview unavailable" : this._previewData ? "Preview · " + this.config.preview_date : "Loading preview…";
       status.querySelector("button").hidden = !this._previewError;
     }
     const state = preview ? (this._previewData ? { state:"preview", attributes:this._previewData } : null)
-      : this._hass?.states?.[this.config.entity];
+      : liturgicalCardState(this);
     const primary = state?.attributes || {};
     const day = `${this.config.entity}:${primary.date || ""}`;
     if (this._selectionDay !== day) {
@@ -717,7 +744,7 @@ if (!customElements.get("liturgical-calendar-card")) {
   customElements.define("liturgical-calendar-card", LiturgicalCalendarCard);
 }
 window.customCards = window.customCards || [];
-window.customCards.push({ type:"liturgical-calendar-card", name:"Liturgical Calendar",
+window.customCards.push({ type:"liturgical-calendar-card", preview:true, name:"Liturgical Calendar",
   description:"A centered liturgical clock with locally served historical artwork." });
 
 // Small cards use the same sensor and artwork metadata as the clock.
@@ -736,7 +763,7 @@ class LiturgicalDayCard extends HTMLElement {
   }
 
   setConfig(config) {
-    if (!config.entity) throw new Error("A Liturgical Calendar Today sensor is required");
+    if (config.entity && !/^sensor\.[a-z0-9_]+$/.test(config.entity)) throw new Error("Select a Liturgical Calendar sensor");
     if (config.layout && !["compact","season","artwork"].includes(config.layout))
       throw new Error("Layout must be compact, season, or artwork");
     this.config = {...config};
@@ -772,7 +799,7 @@ class LiturgicalDayCard extends HTMLElement {
   update() {
     const card = this.shadowRoot.querySelector("ha-card");
     if (!card || !this.config) return;
-    const state = this._hass?.states?.[this.config.entity];
+    const state = liturgicalCardState(this);
     const a = state?.attributes || {};
     const layout = this.config.layout || "compact";
     const colors = {white:"#b99443",gold:"#b99443",red:"#c94747",purple:"#9065ba",
@@ -841,13 +868,24 @@ class LiturgicalSmallCardEditor extends HTMLElement {
   }
 }
 
+// Entity-only editor shared by cards that do not use the day-card layout options.
+class LiturgicalEntityCardEditor extends LiturgicalSmallCardEditor {
+  render() {
+    super.render();
+    const layout = this.shadowRoot.querySelector("#layout");
+    if (layout) layout.parentElement.style.display = "none";
+  }
+}
+if (!customElements.get("liturgical-entity-card-editor"))
+  customElements.define("liturgical-entity-card-editor", LiturgicalEntityCardEditor);
+
 // An interactive preview that does not change the live Today entity.
 class LiturgicalCalendarPreviewCard extends HTMLElement {
   constructor() { super(); this.attachShadow({mode:"open"}); }
   static getStubConfig(hass) { return {...LiturgicalCalendarCard.getStubConfig(hass), hour_12:false, artwork_layout:"faded"}; }
   static getConfigElement() { return document.createElement("liturgical-calendar-card-editor"); }
   setConfig(config) {
-    if (!config.entity) throw new Error("A Liturgical Calendar Today sensor is required");
+    if (config.entity && !/^sensor\.[a-z0-9_]+$/.test(config.entity)) throw new Error("Select a Liturgical Calendar sensor");
     this.config = {...config};
     this.shadowRoot.innerHTML = `
       <style>
@@ -861,6 +899,8 @@ class LiturgicalCalendarPreviewCard extends HTMLElement {
         <button type="button">Today</button></ha-card><div class="output"></div>`;
     this.input = this.shadowRoot.querySelector("input");
     this.input.value = config.preview_date || "";
+    this.input.disabled = !config.entity;
+    this.input.title = config.entity ? "" : "Select a Today sensor to preview another date";
     this.input.onchange = () => this.updateCard();
     this.shadowRoot.querySelector("button").onclick = () => { this.input.value = ""; this.updateCard(); };
     this.updateCard();
@@ -889,16 +929,17 @@ for (const [name, cls] of [
   ["liturgical-calendar-preview-card", LiturgicalCalendarPreviewCard]
 ]) if (!customElements.get(name)) customElements.define(name, cls);
 window.customCards.push(
-  {type:"liturgical-day-card", name:"Liturgical Day", description:"Compact, season, or artwork card."},
-  {type:"liturgical-calendar-preview-card", name:"Liturgical Calendar Preview", description:"Choose a date to preview the full clock."}
+  {type:"liturgical-day-card", preview:true, name:"Liturgical Day", description:"Compact, season, or artwork card."},
+  {type:"liturgical-calendar-preview-card", preview:true, name:"Liturgical Calendar Preview", description:"Choose a date to preview the full clock."}
 );
 
 // References only. The source's scripture text is never displayed or stored here.
 class LiturgicalReadingsCard extends HTMLElement {
   constructor() { super(); this.attachShadow({mode:"open"}); }
-  static getStubConfig(hass) { return {entity:LiturgicalCalendarCard.getStubConfig(hass).entity}; }
+  static getStubConfig(hass) { return LiturgicalCalendarCard.getStubConfig(hass); }
+  static getConfigElement() { return document.createElement("liturgical-entity-card-editor"); }
   setConfig(config) {
-    if (!config.entity) throw new Error("A Liturgical Calendar Today sensor is required");
+    if (config.entity && !/^sensor\.[a-z0-9_]+$/.test(config.entity)) throw new Error("Select a Liturgical Calendar sensor");
     this.config = {...config};
     this._signature = null;
     this.render();
@@ -907,26 +948,39 @@ class LiturgicalReadingsCard extends HTMLElement {
   getCardSize() { return 4; }
   render() {
     this.shadowRoot.innerHTML = `<style>
-      :host{display:block} ha-card{padding:16px} h2{font-size:1.2rem;margin:0 0 4px}
-      .subtitle,.label{color:var(--secondary-text-color)} .subtitle{margin-bottom:12px}
-      .reading{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--divider-color)}
-      .ref{text-align:right;font-weight:500} a{display:inline-block;margin-top:12px;color:var(--primary-color)}
-      [hidden]{display:none!important}
-    </style><ha-card><h2>Daily Mass readings</h2><div class="subtitle"></div><div class="list"></div>
-    <a hidden href="https://bible.usccb.org/" target="_blank" rel="noopener noreferrer">USCCB daily readings ↗</a></ha-card>`;
+      :host{display:block} ha-card{padding:18px;border-inline-start:4px solid var(--lit-accent,var(--primary-color))}
+      .heading{display:flex;align-items:center;gap:10px;color:var(--lit-accent,var(--primary-color))}
+      .heading ha-icon{--mdc-icon-size:22px} h2{font-size:1.15rem;margin:0;color:var(--primary-text-color)}
+      .subtitle{font-size:1rem;font-weight:500;margin:5px 0 14px;color:var(--secondary-text-color)}
+      .reading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px;
+        padding:10px 0;border-top:1px solid var(--divider-color);align-items:baseline}
+      .label{color:var(--secondary-text-color)} .ref{text-align:right;font-weight:600;overflow-wrap:anywhere}
+      a{display:inline-block;margin:12px 12px 0 0;color:var(--primary-color);font-size:.9rem}
+      .list:empty{display:none} [hidden]{display:none!important}
+    </style><ha-card><div class="heading"><ha-icon icon="mdi:book-open-page-variant"></ha-icon><h2>Daily Mass readings</h2></div>
+    <div class="subtitle"></div><div class="list"></div>
+    <a class="usccb" hidden href="https://bible.usccb.org/" target="_blank" rel="noopener noreferrer">USCCB daily readings ↗</a>
+    <a class="source" hidden target="_blank" rel="noopener noreferrer">Reading data source ↗</a></ha-card>`;
     this.update();
   }
   update() {
     if (!this.config) return;
-    const state = this._hass?.states?.[this.config.entity];
+    const state = liturgicalCardState(this);
     const a = state?.attributes || {};
     const root = this.shadowRoot;
     const subtitle = root.querySelector(".subtitle");
     if (!subtitle) return;
-    subtitle.textContent = a.display_title || state?.state || "";
+    subtitle.textContent = (a.display_title || state?.state || "") + (!this.config.entity ? " · Example" : "");
+    const palette = {white:"#b99443",gold:"#b99443",red:"#c94747",purple:"#9065ba",
+      violet:"#9065ba",rose:"#c96f93",green:"#468851",black:"#777777"};
+    const accent = (Array.isArray(a.colors) ? a.colors : [])
+      .map(color => palette[String(color).toLowerCase()]).find(Boolean);
+    const surface = root.querySelector("ha-card");
+    if (accent) surface.style.setProperty("--lit-accent", accent);
+    else surface.style.removeProperty("--lit-accent");
     const readings = {...(a.readings || {})};
     if (!readings.gospel && a.gospel) readings.gospel = a.gospel;
-    const signature = JSON.stringify([subtitle.textContent, readings, a.calendar_kind, a.calendar_id]);
+    const signature = JSON.stringify([subtitle.textContent, readings, a.calendar_kind, a.calendar_id, a.date, a.readings_source, this.config.usccb_link]);
     if (this._signature === signature) return;
     this._signature = signature;
     const list = root.querySelector(".list");
@@ -940,19 +994,34 @@ class LiturgicalReadingsCard extends HTMLElement {
       const ref = document.createElement("span"); ref.className = "ref"; ref.textContent = readings[key];
       row.append(name, ref); list.append(row);
     }
-    if (!list.childElementCount) list.textContent = "Reading references unavailable";
-    root.querySelector("a").hidden = !(this.config.usccb_link ?? (a.calendar_kind === "nation" && a.calendar_id === "US"));
+    if (!list.childElementCount) list.textContent = "No reading references available for this celebration.";
+    const usccb = root.querySelector(".usccb");
+    usccb.hidden = !(this.config.usccb_link ?? (a.calendar_kind === "nation" && a.calendar_id === "US"));
+    const date = typeof a.date === "string" && LiturgicalCalendarCard.validPreviewDate(a.date) ? a.date : null;
+    usccb.href = date ? "https://bible.usccb.org/bible/readings/" +
+      date.slice(5,7) + date.slice(8,10) + date.slice(2,4) + ".cfm" : "https://bible.usccb.org/";
+    const source = root.querySelector(".source");
+    source.hidden = true;
+    source.removeAttribute("href");
+    try {
+      const url = new URL(a.readings_source);
+      if (url.protocol === "https:") {
+        source.href = url.href;
+        source.hidden = false;
+      }
+    } catch { /* No external source supplied. */ }
   }
 }
 if (!customElements.get("liturgical-readings-card")) customElements.define("liturgical-readings-card", LiturgicalReadingsCard);
-window.customCards.push({type:"liturgical-readings-card", name:"Liturgical Readings", description:"Daily Mass reading references."});
+window.customCards.push({type:"liturgical-readings-card", preview:true, name:"Liturgical Readings", description:"Daily Mass reading references."});
 
 // Optional Dynamic Entity Card presentation, with a built-in fallback.
 class LiturgicalDynamicCard extends HTMLElement {
   constructor() { super(); this.attachShadow({mode:"open"}); }
-  static getStubConfig(hass) { return {entity:LiturgicalCalendarCard.getStubConfig(hass).entity, layout:"hero"}; }
+  static getStubConfig(hass) { return {...LiturgicalCalendarCard.getStubConfig(hass), layout:"hero"}; }
+  static getConfigElement() { return document.createElement("liturgical-dynamic-card-editor"); }
   setConfig(config) {
-    if (!/^sensor\.[a-z0-9_]+$/.test(config.entity || ""))
+    if (config.entity && !/^sensor\.[a-z0-9_]+$/.test(config.entity))
       throw new Error("A Liturgical Calendar Today sensor is required");
     if (config.layout && !["hero", "compact"].includes(config.layout))
       throw new Error("Layout must be hero or compact");
@@ -965,21 +1034,34 @@ class LiturgicalDynamicCard extends HTMLElement {
       });
     }
   }
-  set hass(hass) { this._hass = hass; if (this.child) this.child.hass = hass; }
+  set hass(hass) {
+    this._hass = hass;
+    if (this.child) this.child.hass = hass;
+    this.updateArtwork();
+  }
+  updateArtwork() {
+    const image = this._artImage;
+    if (!image) return;
+    const art = liturgicalCardState(this)?.attributes?.artwork;
+    const url = art?.url;
+    this._artPanel.hidden = !url;
+    if (url && image.getAttribute("src") !== url) image.src = url;
+    image.alt = url ? (art.title || "Liturgical artwork") : "";
+  }
   getCardSize() { return this.config?.layout === "compact" ? 2 : 4; }
   render() {
     if (!this.config) return;
     const entity = this.config.entity;
     const compact = this.config.layout === "compact";
-    const dynamic = !!customElements.get("dynamic-entity-card");
+    const dynamic = !!entity && !!customElements.get("dynamic-entity-card");
     const child = document.createElement(dynamic ? "dynamic-entity-card" : "liturgical-day-card");
+    this._artImage = null;
+    this._artPanel = null;
     if (dynamic) {
       // Entity IDs are validated above before inclusion in a template.
       child.setConfig({
-        type:"custom:dynamic-entity-card", entity, layout:compact ? "compact" : "hero",
+        type:"custom:dynamic-entity-card", entity, layout:"compact",
         background_color:"#30261e",
-        picture:{template:`{{ state_attr('${entity}', 'artwork').url if state_attr('${entity}', 'artwork') else '' }}`,
-          background_color:"#b58a46", border_color:"#f3d99b"},
         default:{font_family:"Georgia, serif", text_color:"#f4e6c9"},
         content_items:[
           {text:"LITURGICAL CALENDAR", font_family:"monospace", font_size:"10pt", text_color:"#e4b96c", bold:true},
@@ -994,9 +1076,39 @@ class LiturgicalDynamicCard extends HTMLElement {
     }
     this.child = child;
     if (this._hass) child.hass = this._hass;
-    this.shadowRoot.replaceChildren(child);
+    if (dynamic && !compact) {
+      // Preserve the entire painting. Dynamic Entity Card's hero uses cover,
+      // which cuts off faces in tall works when placed in a wide card.
+      const style = document.createElement("style");
+      style.textContent = `:host{display:block} .shell{overflow:hidden;background:#30261e}
+        .painting{background:#30261e;display:flex;justify-content:center;align-items:center}
+        .painting img{display:block;width:100%;height:clamp(140px, 40vw, 280px);object-fit:contain;object-position:center}
+        .painting[hidden]{display:none} dynamic-entity-card{--ha-card-border-width:0px;--ha-card-border-radius:0px;--ha-card-box-shadow:none}`;
+      const shell = document.createElement("ha-card");
+      shell.className = "shell";
+      this._artPanel = document.createElement("div");
+      this._artPanel.className = "painting";
+      this._artImage = document.createElement("img");
+      this._artPanel.append(this._artImage);
+      shell.append(this._artPanel, child);
+      this.shadowRoot.replaceChildren(style, shell);
+      this.updateArtwork();
+    } else {
+      this.shadowRoot.replaceChildren(child);
+    }
   }
 }
+class LiturgicalDynamicCardEditor extends LiturgicalSmallCardEditor {
+  render() {
+    super.render();
+    const layout = this.shadowRoot.querySelector("#layout");
+    if (!layout) return;
+    layout.innerHTML = '<option value="hero">Artwork</option><option value="compact">Compact</option>';
+    layout.value = this.config.layout || "hero";
+  }
+}
+if (!customElements.get("liturgical-dynamic-card-editor"))
+  customElements.define("liturgical-dynamic-card-editor", LiturgicalDynamicCardEditor);
 if (!customElements.get("liturgical-dynamic-card")) customElements.define("liturgical-dynamic-card", LiturgicalDynamicCard);
-window.customCards.push({type:"liturgical-dynamic-card", name:"Liturgical Dynamic Card",
+window.customCards.push({type:"liturgical-dynamic-card", preview:true, name:"Liturgical Dynamic Card",
   description:"Uses Dynamic Entity Card when installed, with a built-in fallback."});

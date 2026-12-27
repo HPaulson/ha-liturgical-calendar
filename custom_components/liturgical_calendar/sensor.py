@@ -40,7 +40,8 @@ class TodaySensor(CoordinatorEntity, SensorEntity):
         @callback
         def midnight(_now):
             self.async_write_ha_state()
-            if not self.coordinator.today():
+            if (not self.coordinator.today() or
+                    (self.coordinator.kind == "nation" and self.coordinator.calendar_id.upper() == "US")):
                 self.hass.async_create_task(self.coordinator.async_request_refresh())
 
         self.async_on_remove(async_track_time_change(self.hass, midnight, hour=0, minute=0, second=0))
