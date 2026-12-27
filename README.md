@@ -165,8 +165,6 @@ Entity Card directly.
 
 The clock also works in a Panel view on a wall display. Here it is running on
 an Echo Show 5 with [EchoLocal](https://github.com/ygelfand/echolocal-ha).
-The display shows weather, time, date, season, celebration and artwork.
-EchoLocal is optional.
 
 ![Photo of the Liturgical Calendar clock running on an Echo Show 5 with EchoLocal](docs/screenshots/echolocal-echo-show.jpg)
 
