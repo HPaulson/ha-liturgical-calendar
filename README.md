@@ -4,8 +4,7 @@ A Roman Catholic liturgical calendar for Home Assistant. Use the calendar's
 sensors in automations and templates, add a small dashboard card, or put a
 clock on a wall display.
 
-Calendar data comes from the [Liturgical Calendar API](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI),
-created by Fr. John R. D’Orazio.
+Calendar data comes from the [Liturgical Calendar API](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI).
 
 ![Liturgical clock on Ash Wednesday](docs/screenshots/clock-lent.png)
 
@@ -16,7 +15,7 @@ created by Fr. John R. D’Orazio.
 - Use the read-only calendar and date lookup actions for reminders and
   automations.
 - Add compact, season, artwork or readings cards to an existing dashboard.
-- Use the full clock with optional weather on a tablet or Echo Show.
+- Use the full clock with optional weather on a tablet or unlocked Echo Show.
 - Choose the General Roman Calendar or a supported national or diocesan calendar.
 
 ## Get started
@@ -166,8 +165,6 @@ Entity Card directly.
 
 The clock also works in a Panel view on a wall display. Here it is running on
 an Echo Show 5 with [EchoLocal](https://github.com/ygelfand/echolocal-ha).
-The display shows weather, time, date, season, celebration and artwork.
-EchoLocal is optional.
 
 ![Photo of the Liturgical Calendar clock running on an Echo Show 5 with EchoLocal](docs/screenshots/echolocal-echo-show.jpg)
 
