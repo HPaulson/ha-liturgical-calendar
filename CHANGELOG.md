@@ -1,15 +1,10 @@
 # Changelog
 
-## 1.0.2
-
-- Refresh the README showcase and credit the Liturgical Calendar API.
-
-## 1.0.1
+## 1.0.0
 
 - Restore standard MIT license detection for HACS.
 - Declare config-entry-only setup for Home Assistant validation.
-
-## 1.0.0
+- Refresh the README showcase and credit the Liturgical Calendar API.
 
 First stable release. Includes calendar sensors, actions, compact and clock cards,
 optional Dynamic Entity Card presentation, bundled artwork and HACS packaging.
