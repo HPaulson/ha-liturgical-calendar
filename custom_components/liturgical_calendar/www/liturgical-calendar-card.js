@@ -9,9 +9,7 @@ const liturgicalPickerDay = {
       second_reading:"Colossians 3:12–21", gospel_acclamation:"Colossians 3:15a, 16a",
       gospel:"Matthew 2:13–15, 19–23"},
     readings_source:"https://bible.usccb.org/bible/readings/122825.cfm",
-    date:"2026-12-27", calendar_kind:"nation", calendar_id:"US",
-    readings:{first_reading:"Sirach 3:2-6, 12-14", responsorial_psalm:"Psalm 128:1-2, 3, 4-5",
-      second_reading:"Colossians 3:12-21", gospel:"Luke 2:22-40"},
+    date:"2025-12-28", calendar_kind:"nation", calendar_id:"US",
     artwork:{url:"/liturgical_calendar_static/art/commons-review-holyfamily.webp",
       title:"The Holy Family", artist:"Jean Bourdichon", width:734, height:1200,
       source:"https://commons.wikimedia.org/wiki/File:Fol._159v_-_Joseph_Marie_et_l%27Enfant.jpg"}
@@ -936,7 +934,14 @@ window.customCards.push(
 // References only. The source's scripture text is never displayed or stored here.
 class LiturgicalReadingsCard extends HTMLElement {
   constructor() { super(); this.attachShadow({mode:"open"}); }
-  static getStubConfig(hass) { return LiturgicalCalendarCard.getStubConfig(hass); }
+  static getStubConfig(hass) {
+    const entity = Object.keys(hass?.states || {}).find(id => {
+      const a = hass.states[id].attributes || {};
+      return id.startsWith("sensor.") && a.calendar_kind !== undefined &&
+        (a.gospel || Object.values(a.readings || {}).some(Boolean));
+    });
+    return entity ? {entity} : {};
+  }
   static getConfigElement() { return document.createElement("liturgical-entity-card-editor"); }
   setConfig(config) {
     if (config.entity && !/^sensor\.[a-z0-9_]+$/.test(config.entity)) throw new Error("Select a Liturgical Calendar sensor");

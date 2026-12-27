@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4
+
+- Show a labeled readings example when the selected calendar has no references.
+- Keep example readings consistent with their source.
+
 ## 1.0.3
 
 - Show previews in the card picker and improve card configuration.
