@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- Show live previews for all five cards in the Home Assistant card picker.
+- Provide a labeled example when a calendar sensor has not been configured.
+
 ## 1.0.2
 
 - Refresh traditional artwork for major feasts and saints, with Commons attribution.
