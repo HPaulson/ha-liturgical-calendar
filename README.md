@@ -4,7 +4,10 @@ A Roman Catholic liturgical calendar for Home Assistant. Use the calendar's
 sensors in automations and templates, add a small dashboard card, or put a
 clock on a wall display.
 
-![Liturgical clock for Saint Stephen](docs/screenshots/clock-stephen.png)
+Calendar data comes from the [Liturgical Calendar API](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI),
+created by Fr. John R. D’Orazio.
+
+![Liturgical clock on Ash Wednesday](docs/screenshots/clock-lent.png)
 
 ## What you can do
 

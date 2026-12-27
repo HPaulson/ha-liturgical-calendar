@@ -16,23 +16,8 @@ brand icon and documentation links. Run the Python and JavaScript tests in
 the README and the isolated HA smoke test when the Home Assistant Python
 package is available.
 
-To build a clean source archive, run
-`python3 tools/build_release.py --output /path/to/release.zip`.
-The archive excludes workspace instructions, private backups and caches.
-
-See the [release guide](docs/releasing.md) for tagging and publication.
-
-## Release checklist
-
-1. Use this directory as the GitHub repository root. Do not commit private backups or workspace files.
-2. Update the manifest documentation and codeowners to the actual repository
-   and maintainers. Add an issue tracker URL if desired.
-3. Run the tests and HACS validation. Test installation and setup on a
-   separate Home Assistant instance.
-4. Update the version in manifest.json, then tag and publish a GitHub release.
-5. Add the repository as a HACS custom repository and install the release.
-
-Submitting to the HACS default repository list is a separate review process.
+The [release guide](docs/releasing.md) covers version changes and the
+automated GitHub release workflow.
 
 ## Documentation screenshots
 
