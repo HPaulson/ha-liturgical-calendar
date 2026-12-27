@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- Refresh traditional artwork for major feasts and saints, with Commons attribution.
+- Remove monochrome scene reproductions and prioritize reviewed biblical works.
+- Improve artwork crop guidance and provenance checks.
+
 ## 1.0.0
 
 - Restore standard MIT license detection for HACS.

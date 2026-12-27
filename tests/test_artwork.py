@@ -21,6 +21,26 @@ class ArtworkTests(unittest.TestCase):
                 self.assertTrue(art["title"])
                 self.assertEqual(urlparse(art["source"]).scheme, "https")
 
+    def test_reviewed_traditional_works(self):
+        expected = {
+            "HolyFamily": "Jean Bourdichon",
+            "StStephenProtomartyr": "Rembrandt",
+            "Transfiguration": "Raphael",
+            "Pentecost": "El Greco",
+            "StThomasAp": "Caravaggio",
+        }
+        for key, artist in expected.items():
+            with self.subTest(key=key):
+                self.assertIn(artist, self.catalog[key]["artist"])
+                self.assertIn("commons.wikimedia.org", self.catalog[key]["source"])
+
+    def test_recorded_crops_have_positive_area(self):
+        for key, art in self.catalog.items():
+            if "crop" in art:
+                with self.subTest(key=key):
+                    left, top, right, bottom = art["crop"]
+                    self.assertTrue(0 <= left < right and 0 <= top < bottom)
+
     def test_exact_api_keys_for_special_celebrations(self):
         for key in ("StStephenProtomartyr", "GoodFri", "Presentation",
                     "Assumption", "StJohnEvangelist"):

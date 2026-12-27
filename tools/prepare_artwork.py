@@ -59,6 +59,11 @@ if __name__ == "__main__":
                 raw = response.read()
             if sha256(raw).hexdigest() != art["source_sha256"]:
                 raise ValueError(f"Source changed: {art['source']}")
-            image = prepare(raw, remove_matte=art.get("remove_matte", True))
+            if art.get("crop"):
+                image = ImageOps.exif_transpose(Image.open(BytesIO(raw))).convert("RGBA")
+                image = image.crop(tuple(art["crop"]))
+                image.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
+            else:
+                image = prepare(raw, remove_matte=art.get("remove_matte", True))
             image.save(dest, "WEBP", quality=90, method=6)
         done.add(name)
