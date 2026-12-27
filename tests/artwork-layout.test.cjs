@@ -39,6 +39,6 @@ test("narrow panels frame a selected face in a landscape painting", () => {
   assert.match(crop.position,/%/);
 });
 
-test("wide paintings retain their composition in narrow panels", () => {
-  assert.equal(Card.artworkPlacement(1200,800,384,480,{x:.75,y:.4,left:.68,right:.82,top:.3,bottom:.5}).contain, true);
+test("screensaver crops wide paintings around the selected subject", () => {
+  assert.equal(Card.artworkPlacement(1200,800,384,480,{x:.75,y:.4,left:.68,right:.82,top:.3,bottom:.5}).contain, false);
 });

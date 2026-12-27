@@ -257,10 +257,9 @@ class LiturgicalCalendarCard extends HTMLElement {
         }
         .faded .art-trigger { position:absolute; inset:0; width:100%; height:100%; }
         .faded .art img, .faded .art.wide img {
-          width:100%; height:100%; object-fit:contain; object-position:var(--art-position,center);
+          width:100%; height:100%; object-fit:cover; object-position:var(--art-position,center);
         }
-        .faded .art:not(.contain) img { object-fit:cover; }
-        .faded .art.contain img { object-fit:contain; object-position:center; }
+        .faded .art.contain img { object-fit:contain; object-position:right center; }
         .faded .art .credit { right:2%; bottom:2%; max-width:96%; z-index:4; }
         .faded .weather, .faded .center, .faded .details { z-index:2; pointer-events:none; }
         .weather-icon { display:inline-flex; width:1.12em; height:1.12em; }
@@ -362,7 +361,7 @@ class LiturgicalCalendarCard extends HTMLElement {
     const vx = Math.min(1, 1 / ratio), vy = Math.min(1, ratio);
     // A portrait panel needs a tighter crop for landscape works. Keep the
     // selected subject's face inside the crop whenever its bounds are known.
-    if (vx * vy < .80) return { contain:true, position:"center" };
+    if (vx * vy < .28) return { contain:true, position:"center" };
     const clamp = n => Math.max(0, Math.min(1, n));
     const start = (visible, point, low, high) => {
       let value = Math.max(0, Math.min(1-visible, clamp(point)-visible/2));
