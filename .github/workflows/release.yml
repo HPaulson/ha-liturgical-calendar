@@ -1,0 +1,72 @@
+name: Publish release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify stable tag on main
+        shell: bash
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git fetch origin main --no-tags
+          git merge-base --is-ancestor HEAD origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate version and source
+        run: |
+          python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          manifest = json.loads(Path('custom_components/liturgical_calendar/manifest.json').read_text())
+          assert 'v' + manifest['version'] == os.environ['GITHUB_REF_NAME']
+          PYTHON
+          python tools/check_release.py
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.cjs
+          python -m pip install homeassistant==2026.12.3
+          python tools/ha_smoke.py
+      - name: Package integration
+        run: |
+          cd custom_components/liturgical_calendar
+          zip -qr "$RUNNER_TEMP/liturgical_calendar.zip" . -x '*/__pycache__/*' '*.pyc'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-asset
+          path: ${{ runner.temp }}/liturgical_calendar.zip
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-asset
+          path: release
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "release/liturgical_calendar.zip" --verify-tag --title "Liturgical Calendar $GITHUB_REF_NAME" --generate-notes
