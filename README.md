@@ -15,7 +15,7 @@ Calendar data comes from the [Liturgical Calendar API](https://github.com/Liturg
 - Use the read-only calendar and date lookup actions for reminders and
   automations.
 - Add compact, season, artwork or readings cards to an existing dashboard.
-- Use the full clock with optional weather on a tablet or Echo Show.
+- Use the full clock with optional weather on a tablet or unlocked Echo Show.
 - Choose the General Roman Calendar or a supported national or diocesan calendar.
 
 ## Get started
