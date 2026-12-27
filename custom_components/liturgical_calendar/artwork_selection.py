@@ -75,13 +75,16 @@ def _preferences(event):
 def _scene_score(event, art, preferences):
     themes = art.get("themes", [])
     scores = [len(preferences) - n for n, tag in enumerate(preferences) if tag in themes]
-    if not scores and not gospel_match(event, art):
+    if not scores and not gospel_match(event, art) and event.get("event_key") not in art.get("event_keys", []):
         return 0
     score = max(scores, default=1) * 10
     if event.get("event_key") in art.get("event_keys", []):
         score += 1000
     if gospel_match(event, art):
         score += 500
+    # Prefer reviewed recognizable works only within an equally relevant match.
+    if art.get("curated"):
+        score += 2
     return score
 
 

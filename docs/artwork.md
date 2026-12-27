@@ -19,10 +19,25 @@ museum or Wikimedia Commons record and its rights statement. The MIT license
 covers the project code. Artwork rights are listed in the catalogs.
 
 The allocator reserves exact event matches first, then selects thematic
-illustrations for other days. It avoids repeating a work within a civil year
-and may omit artwork when no suitable unused work remains. A thematic scene
-does not necessarily depict the saint named that day. The clock and artwork
-card expose attribution links.
+illustrations for other days. Within equally relevant matches it prefers
+recognizable works marked `curated` in the scene catalog. Named celebrations
+may use a portrait or a significant episode from the saint's life. Biblical
+scenes are labelled as illustrations when they do not depict the named saint.
+The allocator avoids repeating a work within a civil year and may omit artwork
+when no suitable unused work remains. The clock and artwork card expose
+attribution links.
 
-To contribute artwork, verify the source's reuse terms, add the catalog
-metadata and run the release checks described in [CONTRIBUTING](../CONTRIBUTING.md).
+## Contributing artwork
+
+Prefer a recognizable, relevant classical work. For saints, look for a
+significant scene or a traditional portrait. Wikimedia Commons is a useful
+starting point, especially the lead image of the relevant article. Museum
+Open Access collections are also suitable. Verify the depicted subject and
+the individual image's reuse terms on its source page.
+
+Add the title, artist, source page, rights statement, pinned image URL and
+checksum to the appropriate catalog. Record any source crop in `crop` as
+pixel coordinates in the original image. Use `artwork_focus.json` to protect
+the main subject in narrow display crops. Check both the full image and the
+display crop, and avoid substituting unrelated images merely to fill a gap.
+Run the release checks described in [CONTRIBUTING](../CONTRIBUTING.md).

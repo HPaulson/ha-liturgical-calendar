@@ -45,6 +45,20 @@ class YearArtworkTests(unittest.TestCase):
         self.assertEqual(selection._preferences(dict(event_key="LentFriday", season="LENT", grade=0))[0], "penitence")
         self.assertEqual(selection._preferences(dict(event_key="OrdWeekday1Friday", season="ORDINARY_TIME", grade=0))[0], "cross")
 
+    def test_reviewed_scene_priority(self):
+        event = dict(event_key="TestDay", season="LENT", grade=0)
+        plain = dict(themes=["penitence"])
+        curated = dict(themes=["penitence"], curated=True)
+        prefs = selection._preferences(event)
+        self.assertGreater(selection._scene_score(event, curated, prefs),
+                           selection._scene_score(event, plain, prefs))
+        self.assertEqual(selection._scene_score(event, curated, ["nativity"]), 0)
+
+    def test_explicit_event_match_without_theme(self):
+        event = dict(event_key="TestDay")
+        art = dict(themes=[], event_keys=["TestDay"])
+        self.assertGreater(selection._scene_score(event, art, ["christ"]), 0)
+
     def test_insufficient_art_never_repeats(self):
         days = {str(i): dict(event_key="Day"+str(i), season="ORDINARY_TIME", grade=0) for i in range(3)}
         scenes = {"a": dict(title="A", artist="Artist", file="a.webp", themes=["christ"])}

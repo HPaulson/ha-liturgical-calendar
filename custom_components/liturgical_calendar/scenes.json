@@ -35,7 +35,8 @@
       "cross",
       "passion",
       "penitence"
-    ]
+    ],
+    "curated": true
   },
   "met-435578": {
     "file": "met-435578.webp",
@@ -95,25 +96,6 @@
       "christ"
     ]
   },
-  "met-435583": {
-    "file": "met-435583.webp",
-    "title": "Madonna and Child",
-    "artist": "Antoniazzo Romano (Antonio di Benedetto Aquilio)",
-    "date": "",
-    "source": "https://www.metmuseum.org/art/collection/search/435583",
-    "license": "CC0 / Met Open Access",
-    "original_url": "https://images.metmuseum.org/CRDImages/ep/original/ep41.190.9.bw.R.jpg",
-    "source_sha256": "3eba23f48524335e4a0d64c9f2aff56b5cf4128c9291dd3edf1aa4101c95f8da",
-    "asset_sha256": "3750c077fa99e8b9d8408e052ff96b96c5edb218c05df3cfe664cf6422774ae5",
-    "width": 640,
-    "height": 900,
-    "remove_matte": false,
-    "themes": [
-      "mary",
-      "prayer",
-      "christ"
-    ]
-  },
   "met-435584": {
     "file": "met-435584.webp",
     "title": "The Nativity",
@@ -144,25 +126,6 @@
     "source_sha256": "f07505a379d1c09cf826b0d4060d155440c0dff49dc27bc71a9146172fb8ca74",
     "asset_sha256": "145a5a3de0ec7ea9382ba771f2d39487fcb725b73bcf68f47b92c27d2a14cd2b",
     "width": 696,
-    "height": 900,
-    "remove_matte": false,
-    "themes": [
-      "mary",
-      "prayer",
-      "christ"
-    ]
-  },
-  "met-435601": {
-    "file": "met-435601.webp",
-    "title": "Madonna and Child",
-    "artist": "Ercole Banci",
-    "date": "",
-    "source": "https://www.metmuseum.org/art/collection/search/435601",
-    "license": "CC0 / Met Open Access",
-    "original_url": "https://images.metmuseum.org/CRDImages/ep/original/ep32.100.94.bw.R.jpg",
-    "source_sha256": "78c05ded3295f1caddebc3f09e40be2bf5efc81926b7d3f8d84151d3d553dd68",
-    "asset_sha256": "0e9c9f0b5f623bfa81d0bac2076b3b01f13c59a0231086638b390ae3e018ba60",
-    "width": 732,
     "height": 900,
     "remove_matte": false,
     "themes": [
@@ -833,25 +796,6 @@
       "christ"
     ]
   },
-  "met-436072": {
-    "file": "met-436072.webp",
-    "title": "The Crucifixion",
-    "artist": "Workshop of Bernardo Daddi",
-    "date": "",
-    "source": "https://www.metmuseum.org/art/collection/search/436072",
-    "license": "CC0 / Met Open Access",
-    "original_url": "https://images.metmuseum.org/CRDImages/ep/original/ep41.190.12.bw.R.jpg",
-    "source_sha256": "b85b12b733ed26a347bd51906ce179d74484484f75572b56bbc42188863a4fdb",
-    "asset_sha256": "b25889b03a689cc79db3ef55dead00b9f2317f79156b2a603faa2f1a9cb073b7",
-    "width": 490,
-    "height": 900,
-    "remove_matte": false,
-    "themes": [
-      "cross",
-      "passion",
-      "penitence"
-    ]
-  },
   "met-436096": {
     "file": "met-436096.webp",
     "title": "The Annunciation",
@@ -1055,24 +999,6 @@
       "christ"
     ]
   },
-  "met-436200": {
-    "file": "met-436200.webp",
-    "title": "The Adoration of the Shepherds",
-    "artist": "Christian Wilhelm Ernst Dietrich",
-    "date": "1760s",
-    "source": "https://www.metmuseum.org/art/collection/search/436200",
-    "license": "CC0 / Met Open Access",
-    "original_url": "https://images.metmuseum.org/CRDImages/ep/original/ep71.162.bw.R.jpg",
-    "source_sha256": "423aa438cdf3c7df20d44d6d40f33fb97453ffdd89156bea5e3f60e20b2e6a40",
-    "asset_sha256": "46173dcd51e718d970ef8f33fda5f586acf033403352b731c3267749ffd9d91a",
-    "width": 900,
-    "height": 680,
-    "remove_matte": false,
-    "themes": [
-      "nativity",
-      "prayer"
-    ]
-  },
   "met-436245": {
     "file": "met-436245.webp",
     "title": "Virgin and Child",
@@ -1205,26 +1131,6 @@
       "christ"
     ]
   },
-  "met-436413": {
-    "file": "met-436413.webp",
-    "title": "Christ Bearing the Cross",
-    "artist": "Northern French Painter",
-    "date": "",
-    "source": "https://www.metmuseum.org/art/collection/search/436413",
-    "license": "CC0 / Met Open Access",
-    "original_url": "https://images.metmuseum.org/CRDImages/ep/original/ep32.100.112.bw.R.jpg",
-    "source_sha256": "da7bd5f3ab980940e4b32c6e45585f778d53fafb1eeb4258b20da68401c8adf5",
-    "asset_sha256": "60343a8dc0cfb84363eb5583cce858b372f12bf3863f246a4864e6934729d05d",
-    "width": 652,
-    "height": 900,
-    "remove_matte": false,
-    "themes": [
-      "cross",
-      "passion",
-      "penitence",
-      "christ"
-    ]
-  },
   "met-436416": {
     "file": "met-436416.webp",
     "title": "The Resurrection",
@@ -1241,25 +1147,6 @@
     "themes": [
       "easter",
       "glory"
-    ]
-  },
-  "met-436422": {
-    "file": "met-436422.webp",
-    "title": "The Nativity",
-    "artist": "Bernardino Fungai",
-    "date": "probably after 1500",
-    "source": "https://www.metmuseum.org/art/collection/search/436422",
-    "license": "CC0 / Met Open Access",
-    "original_url": "https://images.metmuseum.org/CRDImages/ep/original/ep26.109.bw.R.jpg",
-    "source_sha256": "17a211b7a3867e9b5df2b23ca4a2590f3589597bf0b37f508bd13cdf9499929d",
-    "asset_sha256": "14163fa3c8b6bc94b74f9be46f89ebb576e559e770ec9a143fdfab6ac96ebe00",
-    "width": 658,
-    "height": 900,
-    "remove_matte": false,
-    "themes": [
-      "nativity",
-      "advent",
-      "mary"
     ]
   },
   "met-436428": {
@@ -1376,26 +1263,6 @@
       "prayer"
     ]
   },
-  "met-436493": {
-    "file": "met-436493.webp",
-    "title": "Madonna and Child with Angels",
-    "artist": "Workshop of Domenico Ghirlandaio",
-    "date": "",
-    "source": "https://www.metmuseum.org/art/collection/search/436493",
-    "license": "CC0 / Met Open Access",
-    "original_url": "https://images.metmuseum.org/CRDImages/ep/original/ep14.40.635.bw.R.jpg",
-    "source_sha256": "ff6eb3446ff46c352994cdd270c7d8b46ee91085faa995e268d8bc832e27159f",
-    "asset_sha256": "51b1c9b847f6703766cb7836ce84d7be475792a2293ffe035b56e111a5e8b677",
-    "width": 900,
-    "height": 891,
-    "remove_matte": false,
-    "themes": [
-      "mary",
-      "prayer",
-      "angel",
-      "christ"
-    ]
-  },
   "met-436502": {
     "file": "met-436502.webp",
     "title": "The Annunciation",
@@ -1450,7 +1317,8 @@
       "nativity",
       "advent",
       "prayer"
-    ]
+    ],
+    "curated": true
   },
   "met-436506": {
     "file": "met-436506.webp",
@@ -1567,7 +1435,8 @@
     "themes": [
       "nativity",
       "prayer"
-    ]
+    ],
+    "curated": true
   },
   "met-436572": {
     "file": "met-436572.webp",
@@ -1586,7 +1455,8 @@
       "teaching",
       "mercy",
       "christ"
-    ]
+    ],
+    "curated": true
   },
   "met-436602": {
     "file": "met-436602.webp",
@@ -1686,26 +1556,6 @@
       "prayer"
     ]
   },
-  "met-436743": {
-    "file": "met-436743.webp",
-    "title": "The Annunciation",
-    "artist": "Italian (Marchigian?) Painter",
-    "date": "",
-    "source": "https://www.metmuseum.org/art/collection/search/436743",
-    "license": "CC0 / Met Open Access",
-    "original_url": "https://images.metmuseum.org/CRDImages/ep/original/ep32.100.96.bw.R.jpg",
-    "source_sha256": "0c68e5aba0ad59b4b9586ed93e44342efe64b5f8d4c835e73fd30101d14bc6cc",
-    "asset_sha256": "ebee3ed699dd8859d6cfbb8e5f371b2bbc6c034a72b34d3655f29857a6a0fde1",
-    "width": 821,
-    "height": 900,
-    "remove_matte": false,
-    "themes": [
-      "advent",
-      "mary",
-      "prophecy",
-      "angel"
-    ]
-  },
   "met-436892": {
     "file": "met-436892.webp",
     "title": "Madonna and Child",
@@ -1743,25 +1593,6 @@
       "mary",
       "prophecy",
       "angel"
-    ]
-  },
-  "met-436920": {
-    "file": "met-436920.webp",
-    "title": "Madonna and Child",
-    "artist": "Luca di Tommè di Nuto",
-    "date": "ca. 1360–65",
-    "source": "https://www.metmuseum.org/art/collection/search/436920",
-    "license": "CC0 / Met Open Access",
-    "original_url": "https://images.metmuseum.org/CRDImages/ep/original/ep41.100.34.bw.R.jpg",
-    "source_sha256": "a85e64f51cb9347167c07fda0c8b60ea87166a601ee2a0afd25d86a3edcfbf10",
-    "asset_sha256": "5ec7b844463d7cadae56d5c4ea0ae41029d015307de975bad910ed2d62292c3f",
-    "width": 388,
-    "height": 900,
-    "remove_matte": false,
-    "themes": [
-      "mary",
-      "prayer",
-      "christ"
     ]
   },
   "met-436950": {
@@ -1971,27 +1802,8 @@
       "mary",
       "glory",
       "prayer"
-    ]
-  },
-  "met-437554": {
-    "file": "met-437554.webp",
-    "title": "The Annunciation",
-    "artist": "Russian Painter",
-    "date": "",
-    "source": "https://www.metmuseum.org/art/collection/search/437554",
-    "license": "CC0 / Met Open Access",
-    "original_url": "https://images.metmuseum.org/CRDImages/ep/original/ep1972.145.14.bw.R.jpg",
-    "source_sha256": "ef762482a0b320f41a4983b964754314d3a5816213c22d3491d1ffcc7582a06d",
-    "asset_sha256": "bbecbf85c842e0353b46d073c904bbc905abab30d31b2390f635e7c57cc74ecf",
-    "width": 711,
-    "height": 900,
-    "remove_matte": false,
-    "themes": [
-      "advent",
-      "mary",
-      "prophecy",
-      "angel"
-    ]
+    ],
+    "curated": true
   },
   "met-437578": {
     "file": "met-437578.webp",
@@ -2157,7 +1969,8 @@
     "remove_matte": false,
     "themes": [
       "prophecy"
-    ]
+    ],
+    "curated": true
   },
   "met-437849": {
     "file": "met-437849.webp",
@@ -2614,7 +2427,8 @@
       "advent",
       "mary",
       "prophecy"
-    ]
+    ],
+    "curated": true
   },
   "nga-101678": {
     "file": "nga-101678.webp",
@@ -2746,7 +2560,8 @@
       "mary",
       "prayer",
       "christ"
-    ]
+    ],
+    "curated": true
   },
   "nga-12": {
     "file": "nga-12.webp",
@@ -3376,7 +3191,8 @@
       "mary",
       "prayer",
       "christ"
-    ]
+    ],
+    "curated": true
   },
   "nga-234272": {
     "file": "nga-234272.webp",
@@ -3415,7 +3231,8 @@
       "nativity",
       "advent",
       "prayer"
-    ]
+    ],
+    "curated": true
   },
   "nga-255": {
     "file": "nga-255.webp",
@@ -3492,7 +3309,8 @@
       "mary",
       "prayer",
       "christ"
-    ]
+    ],
+    "curated": true
   },
   "nga-267": {
     "file": "nga-267.webp",
@@ -3530,7 +3348,8 @@
       "mary",
       "prayer",
       "christ"
-    ]
+    ],
+    "curated": true
   },
   "nga-272": {
     "file": "nga-272.webp",
@@ -4023,7 +3842,8 @@
       "mary",
       "prayer",
       "christ"
-    ]
+    ],
+    "curated": true
   },
   "nga-401": {
     "file": "nga-401.webp",
@@ -4042,7 +3862,8 @@
       "cross",
       "passion",
       "christ"
-    ]
+    ],
+    "curated": true
   },
   "nga-403": {
     "file": "nga-403.webp",
@@ -4099,7 +3920,8 @@
       "nativity",
       "advent",
       "prayer"
-    ]
+    ],
+    "curated": true
   },
   "nga-41583": {
     "file": "nga-41583.webp",
@@ -4117,7 +3939,8 @@
     "themes": [
       "mary",
       "prayer"
-    ]
+    ],
+    "curated": true
   },
   "nga-41587": {
     "file": "nga-41587.webp",
@@ -5506,7 +5329,8 @@
       "mary",
       "prayer",
       "christ"
-    ]
+    ],
+    "curated": true
   },
   "nga-50280": {
     "file": "nga-50280.webp",
@@ -5943,6 +5767,7 @@
     "themes": [
       "eucharist",
       "prophecy"
-    ]
+    ],
+    "curated": true
   }
 }
