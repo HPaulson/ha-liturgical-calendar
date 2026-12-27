@@ -65,6 +65,6 @@ USCCB's current daily readings page.
 
 `custom:liturgical-dynamic-card` requires a Today sensor as `entity`.
 Set `layout` to `hero` (default) or `compact`. If the optional
-[Dynamic Entity Card](https://github.com/HPaulson/ha-person-card) resource
+[Dynamic Entity Card](https://github.com/HPaulson/ha-dynamic-entity-card) resource
 is loaded, the card uses it. Otherwise it uses the built-in artwork or
 compact layout. The other Liturgical Calendar cards have no dependency on it.

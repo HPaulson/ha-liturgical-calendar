@@ -31,6 +31,20 @@ Home Assistant configuration directory under `custom_components`. The final
 path should be `config/custom_components/liturgical_calendar/manifest.json`.
 Restart Home Assistant, then follow steps 4–6.
 
+## Update an existing installation
+
+Make a Home Assistant backup before changing the installed integration. In
+Marketplace or HACS, open Liturgical Calendar and install the offered update.
+Restart Home Assistant when prompted and reload the browser. Keep the existing
+calendar entry in **Devices & services** so its entities and dashboard
+references remain in place.
+
+If you installed the files manually, replace the
+`custom_components/liturgical_calendar` directory with the one from the
+release, then restart Home Assistant. Do not delete the calendar entry to
+update the files. After restarting, check the integration and the Today sensor
+before changing any dashboards.
+
 ## Add a clock
 
 1. Open the dashboard you want to edit.
@@ -174,7 +188,7 @@ integration does not provide the complete lectionary or scripture text.
 
 ## Use Dynamic Entity Card
 
-For a custom layout, install [Dynamic Entity Card](https://github.com/HPaulson/ha-person-card)
+For a custom layout, install [Dynamic Entity Card](https://github.com/HPaulson/ha-dynamic-entity-card)
 according to its instructions. Add a Manual card and paste
 [the liturgical example](../examples/dynamic-entity-card.yaml). Replace the
 Today sensor ID throughout the example with your own. Dynamic Entity Card

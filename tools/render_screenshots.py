@@ -88,29 +88,6 @@ def card(tag, config):
 def body_for(view):
     if view == "clock":
         return card("liturgical-calendar-card", {"height": "480px"})
-    if view == "widgets":
-        items = "".join(
-            f'<section><h2>{name}</h2>{card("liturgical-day-card", {"layout": layout})}'
-            f'<div class="caption">{description}</div></section>'
-            for name, layout, description in [
-                ("Compact", "compact", "Title, rank and season"),
-                ("Season", "season", "Season color and label"),
-                ("Artwork", "artwork", "Painting with source attribution"),
-            ])
-        fields = [("Today", "display_title"), ("Season", "season_label"),
-                  ("Liturgical color", "colors"), ("Celebration rank", "rank_label"),
-                  ("Gospel reading", "gospel")]
-        rows = ""
-        import html
-        for label, key in fields:
-            rows += (f'<div class="row"><span>{label}</span>'
-                     f'<span class="value" data-field="{key}"></span></div>')
-        return (f'<main class="showcase"><h1>Small cards</h1>'
-                f'<p>Three layouts from the Liturgical Day card.</p><div class="grid">{items}</div>'
-                f'<ha-card class="entities"><h2>Example sensor values</h2>{rows}</ha-card></main>'
-                '<script>document.addEventListener("DOMContentLoaded",()=>{const d=__DATA__;'
-                'document.querySelectorAll("[data-field]").forEach(e=>{let v=d[e.dataset.field];'
-                'e.textContent=Array.isArray(v)?v.join(", "):(v||"Unavailable")})})</script>')
     if view == "preview":
         return ('<main class="showcase"><h1>Date Preview</h1>'
                 '<p>Choose a date to inspect its celebration and artwork.</p>'
@@ -141,7 +118,6 @@ class Handler(BaseHTTPRequestHandler):
                 value = query.get("date", ["2026-12-26"])[0]
                 data = get_day(value)
                 body = body_for(request.path.strip("/") or "clock")
-                body = body.replace("__DATA__", json.dumps(data).replace("<", "\\u003c"))
                 raw = PAGE.replace("__BODY__", body).replace(
                     "__TODAY__", json.dumps(data).replace("<", "\\u003c")).encode()
                 mime = "text/html; charset=utf-8"
@@ -170,7 +146,6 @@ def main():
             ("clock-stephen.png", "clock", "2026-12-26", (960, 480)),
             ("clock-easter.png", "clock", "2026-04-05", (960, 480)),
             ("clock-lent.png", "clock", "2026-02-18", (960, 480)),
-            ("widgets.png", "widgets", "2026-01-28", (1080, 900)),
             ("date-preview.png", "preview", "2026-12-26", (960, 610)),
             ("card-editor.png", "editor", "2026-12-26", (720, 900)),
         ]:
