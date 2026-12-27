@@ -1,0 +1,25 @@
+alias: Liturgical evening lighting
+description: Change an already-on color light to the day's liturgical color at sunset.
+triggers:
+  - trigger: sun
+    event: sunset
+actions:
+  - condition: state
+    entity_id: light.living_room
+    state: "on"
+  - condition: template
+    value_template: "{{ has_value('sensor.liturgical_calendar_us_liturgical_color') }}"
+  - variables:
+      lit_color: >-
+        {{ states('sensor.liturgical_calendar_us_liturgical_color').split(',')[0] | trim | lower }}
+  - action: light.turn_on
+    target:
+      entity_id: light.living_room
+    data:
+      rgb_color: >-
+        {{ {'red': [190, 35, 45], 'purple': [125, 65, 180],
+            'violet': [125, 65, 180], 'green': [40, 145, 75],
+            'rose': [225, 125, 155], 'black': [100, 80, 75],
+            'white': [255, 205, 150], 'gold': [255, 190, 85]}
+           .get(lit_color, [255, 205, 150]) }}
+mode: single

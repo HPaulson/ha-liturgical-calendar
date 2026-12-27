@@ -1,0 +1,16 @@
+{
+  "domain": "liturgical_calendar",
+  "name": "Liturgical Calendar",
+  "codeowners": [
+    "@HPaulson"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http"
+  ],
+  "documentation": "https://github.com/HPaulson/ha-liturgical-calendar",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/HPaulson/ha-liturgical-calendar/issues",
+  "version": "1.0.0"
+}

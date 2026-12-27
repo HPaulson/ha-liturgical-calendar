@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+
+.liturgical-artwork-backup-*/
+
+.liturgical-v1-backup-*/
+
+# Local workspace instructions, backups and build outputs
+AGENTS.md
+.liturgical-*
+dist/
+*.zip

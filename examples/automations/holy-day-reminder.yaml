@@ -1,0 +1,24 @@
+alias: Tomorrow's selected holy days
+description: Remind me about selected celebrations tomorrow. Review the list locally.
+triggers:
+  - trigger: time
+    at: "18:00:00"
+actions:
+  - action: liturgical_calendar.get_day
+    data:
+      entity_id: sensor.liturgical_calendar_us_today
+      date: "{{ (now() + timedelta(days=1)).date().isoformat() }}"
+    response_variable: tomorrow
+  - condition: template
+    value_template: >-
+      {{ tomorrow.day.event_key in
+         ['Christmas', 'MaryMotherOfGod', 'Ascension', 'Assumption',
+          'AllSaints', 'ImmaculateConception'] }}
+  - action: persistent_notification.create
+    data:
+      title: Holy day reminder
+      message: >-
+        Tomorrow is {{ tomorrow.day.display_title }}.
+        Check your parish or diocese for Mass times and local obligations.
+      notification_id: liturgical_holy_day
+mode: single

@@ -1,0 +1,38 @@
+# Optional example adapted from the Dynamic Entity Card saint showcase.
+# Requires the separately installed Dynamic Entity Card frontend resource.
+type: custom:dynamic-entity-card
+layout: hero
+entity: sensor.liturgical_calendar_us_today
+background_color: "#30261e"
+picture:
+  template: >-
+    {{ state_attr('sensor.liturgical_calendar_us_today', 'artwork').url
+       if state_attr('sensor.liturgical_calendar_us_today', 'artwork') else '' }}
+  background_color: "#b58a46"
+  border_color: "#f3d99b"
+default:
+  font_family: Georgia, serif
+  text_color: "#f4e6c9"
+content_items:
+  - text: LITURGICAL CALENDAR
+    font_family: monospace
+    font_size: 10pt
+    text_color: "#e4b96c"
+    bold: true
+  - entity: sensor.liturgical_calendar_us_today
+    font_size: 19pt
+    bold: true
+  - template: "{{ state_attr('sensor.liturgical_calendar_us_today', 'rank_label') or '' }}"
+    icon: mdi:star-four-points
+    italic: true
+    text_color: "#e4b96c"
+    icon_color: "#e4b96c"
+ticker:
+  template: >-
+    {{ state_attr('sensor.liturgical_calendar_us_today', 'season_label') or 'Liturgical day' }}
+  icon: mdi:book-cross
+  background_color: "#644623"
+  text_color: "#ffe5ae"
+  font_family: Georgia, serif
+  italic: true
+  font_size: 12pt

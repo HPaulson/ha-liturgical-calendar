@@ -1,0 +1,14 @@
+alias: Morning hymn with Virtual Carillon
+description: Select a hymn for the day using Virtual Carillon's configured LitCal calendar.
+triggers:
+  - trigger: time
+    at: "08:00:00"
+actions:
+  - action: virtual_carillon.select_hymn
+    target:
+      entity_id: media_player.living_room
+    data:
+      strategy: random
+      canonical_hours:
+        - lauds
+mode: single

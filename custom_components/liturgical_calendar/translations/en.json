@@ -1,0 +1,60 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Liturgical Calendar",
+        "description": "Choose the General Roman Calendar, a national calendar such as US, or a diocesan calendar using its Liturgical Calendar API ID.",
+        "data": {
+          "kind": "Calendar type",
+          "calendar_id": "Calendar ID"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to reach the calendar API.",
+      "invalid_id": "Enter a valid calendar ID.",
+      "not_found": "The calendar was not found."
+    },
+    "abort": {
+      "already_configured": "This calendar is already configured."
+    }
+  },
+  "services": {
+    "get_day": {
+      "name": "Get liturgical day",
+      "description": "Get the celebration and artwork for a date without changing the Today sensor.",
+      "fields": {
+        "entity_id": {
+          "name": "Today sensor",
+          "description": "The Liturgical Calendar Today sensor for the desired calendar."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Civil date to look up."
+        }
+      }
+    },
+    "get_upcoming": {
+      "name": "Get upcoming celebrations",
+      "description": "List primary celebrations in a date range.",
+      "fields": {
+        "entity_id": {
+          "name": "Calendar sensor",
+          "description": "A Liturgical Calendar sensor for the desired calendar."
+        },
+        "start_date": {
+          "name": "Start date",
+          "description": "First civil date to include."
+        },
+        "days": {
+          "name": "Days",
+          "description": "Number of days to include, from 1 to 90."
+        },
+        "min_grade": {
+          "name": "Minimum grade",
+          "description": "Minimum LitCal grade of the primary celebration."
+        }
+      }
+    }
+  }
+}

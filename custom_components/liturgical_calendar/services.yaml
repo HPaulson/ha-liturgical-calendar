@@ -1,0 +1,48 @@
+get_day:
+  name: Get liturgical day
+  description: Look up a celebration and its artwork for a civil date.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          filter:
+            - integration: liturgical_calendar
+              domain: sensor
+    date:
+      required: true
+      example: "2028-04-16"
+      selector:
+        date:
+
+get_upcoming:
+  name: Get upcoming celebrations
+  description: List primary celebrations in a date range.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          filter:
+            - integration: liturgical_calendar
+              domain: sensor
+    start_date:
+      required: true
+      example: "2028-04-16"
+      selector:
+        date:
+    days:
+      default: 7
+      selector:
+        number:
+          min: 1
+          max: 90
+          mode: box
+    min_grade:
+      default: 0
+      description: Minimum LitCal grade, from 0 (all) to 7 (highest).
+      selector:
+        number:
+          min: 0
+          max: 7
+          mode: box

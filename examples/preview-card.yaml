@@ -1,0 +1,7 @@
+type: custom:liturgical-calendar-card
+entity: sensor.liturgical_calendar_us_today
+weather_entity: weather.home
+hour_12: false
+artwork_layout: faded
+# Remove preview_date to return to the live calendar.
+preview_date: "2028-04-16"

@@ -1,0 +1,12 @@
+title: Liturgical Home
+views:
+  - title: Today
+    path: today
+    type: panel
+    cards:
+      - type: custom:liturgical-calendar-card
+        entity: sensor.liturgical_calendar_us_today
+        weather_entity: weather.home
+        hour_12: false
+        artwork_layout: faded
+        show_tomorrow: false

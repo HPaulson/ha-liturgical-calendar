@@ -1,0 +1,30 @@
+alias: Morning hymn for the liturgical day
+description: Play your own authorized local recordings at a gentle hour.
+triggers:
+  - trigger: time
+    at: "08:00:00"
+actions:
+  - variables:
+      event_key: "{{ state_attr('sensor.liturgical_calendar_us_today', 'event_key') }}"
+      season: "{{ state_attr('sensor.liturgical_calendar_us_today', 'season') }}"
+      hymns_by_event:
+        Christmas: media-source://media_source/local/hymns/christmas.mp3
+        Easter: media-source://media_source/local/hymns/easter.mp3
+      hymns_by_season:
+        ADVENT: media-source://media_source/local/hymns/advent.mp3
+        CHRISTMAS: media-source://media_source/local/hymns/christmas.mp3
+        LENT: media-source://media_source/local/hymns/lent.mp3
+        EASTER_TRIDUUM: media-source://media_source/local/hymns/triduum.mp3
+        EASTER: media-source://media_source/local/hymns/easter.mp3
+        ORDINARY_TIME: media-source://media_source/local/hymns/ordinary.mp3
+  - variables:
+      hymn: "{{ hymns_by_event.get(event_key, hymns_by_season.get(season, '')) }}"
+  - condition: template
+    value_template: "{{ hymn != '' }}"
+  - action: media_player.play_media
+    target:
+      entity_id: media_player.living_room
+    data:
+      media_content_id: "{{ hymn }}"
+      media_content_type: music
+mode: single

@@ -1,0 +1,10 @@
+type: conditional
+conditions:
+  - condition: state
+    entity: sensor.liturgical_calendar_us_season
+    state: Lent
+card:
+  type: markdown
+  content: |
+    ## Lent
+    Remember prayer, fasting and almsgiving today.
