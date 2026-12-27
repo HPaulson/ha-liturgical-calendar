@@ -18,6 +18,9 @@ from .const import CARD_URL, DOMAIN, PLATFORMS, STATIC_URL, SWIPE_URL
 from .coordinator import LiturgicalCoordinator
 
 
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     """Register the read-only date lookup action."""
     async def get_day(call: ServiceCall) -> dict:

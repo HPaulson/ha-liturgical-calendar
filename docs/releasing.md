@@ -13,7 +13,7 @@ the repository or a tagged GitHub release.
    `python3 tools/build_release.py --output /tmp/ha-liturgical-calendar.zip`.
 4. Push the public repository files to the default branch. Verify the
    **Validate** workflow, including HACS and hassfest.
-5. Tag the tested commit with `v1.0.0` for the first stable release and
+5. Tag the tested commit with its version (for example `v1.0.1`) and
    create the GitHub release with the corresponding changelog notes.
 6. Install the tagged release as a HACS custom integration and verify
    setup on a separate Home Assistant instance.

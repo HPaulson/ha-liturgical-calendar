@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Restore standard MIT license detection for HACS.
+- Declare config-entry-only setup for Home Assistant validation.
+
 ## 1.0.0
 
 First stable release. Includes calendar sensors, actions, compact and clock cards,
