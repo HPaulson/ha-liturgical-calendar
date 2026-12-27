@@ -1,23 +1,16 @@
 # Releasing
 
-The repository root contains `hacs.json` and one integration under
-`custom_components/liturgical_calendar`. HACS installs the integration from
-the repository or a tagged GitHub release.
+1. Update the integration version in
+   `custom_components/liturgical_calendar/manifest.json`, the resource URLs in
+   `const.py`, and `CHANGELOG.md`.
+2. Run `python3 tools/check_release.py`, the Python and JavaScript tests in
+   the README, and `python3 tools/ha_smoke.py` in a Home Assistant environment.
+3. Merge the reviewed pull request after the required checks pass.
+4. Tag the tested main commit. The first stable tag is `v1`; subsequent
+   releases use `vMAJOR.MINOR.PATCH` matching the manifest.
+5. Push the tag. The release workflow verifies the version and runs the
+   checks before attaching `liturgical_calendar.zip` to the GitHub release.
 
-1. Update the version in the integration manifest and resource URLs in
-   `const.py`. Add the version to the changelog.
-2. Run `python3 tools/check_release.py`, the Python tests and the JavaScript
-   tests shown in the README. Run `tools/ha_smoke.py` in a Home Assistant
-   Python environment.
-3. Build a clean source archive with
-   `python3 tools/build_release.py --output /tmp/ha-liturgical-calendar.zip`.
-4. Push the public repository files to the default branch. Verify the
-   **Validate** workflow, including HACS and hassfest.
-5. Tag the tested commit with its version (for example `v1.0.1`) and
-   create the GitHub release with the corresponding changelog notes.
-6. Install the tagged release as a HACS custom integration and verify
-   setup on a separate Home Assistant instance.
-
-The source archive includes the repository layout for manual installation.
-HACS can install directly from the GitHub release source archive. Listing
-in the HACS default catalog requires a separate submission.
+HACS installs the ZIP asset. To install manually, extract it into
+`custom_components/liturgical_calendar/` in the Home Assistant configuration
+directory and restart Home Assistant.
