@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Refresh the README showcase and credit the Liturgical Calendar API.
+
 ## 1.0.1
 
 - Restore standard MIT license detection for HACS.
