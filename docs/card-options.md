@@ -59,12 +59,14 @@ See the [beginner's guide](user-guide.md) for setup and examples.
 `custom:liturgical-readings-card` requires the Today sensor as `entity`.
 The optional `usccb_link` boolean overrides the default link visibility.
 It defaults to true for the US national calendar only. The link opens
-USCCB's current daily readings page.
+the USCCB readings page for the sensor's date, or the USCCB home page
+when the date is unavailable. A separate source link appears when supplemental
+references provide one.
 
 ## Dynamic layout card
 
 `custom:liturgical-dynamic-card` requires a Today sensor as `entity`.
 Set `layout` to `hero` (default) or `compact`. If the optional
-[Dynamic Entity Card](https://github.com/HPaulson/ha-person-card) resource
+[Dynamic Entity Card](https://github.com/HPaulson/ha-dynamic-entity-card) resource
 is loaded, the card uses it. Otherwise it uses the built-in artwork or
 compact layout. The other Liturgical Calendar cards have no dependency on it.
