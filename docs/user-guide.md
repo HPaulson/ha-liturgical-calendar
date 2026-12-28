@@ -176,7 +176,7 @@ integration does not provide the complete lectionary or scripture text.
 
 ## Use Dynamic Entity Card
 
-For a custom layout, install [Dynamic Entity Card](https://github.com/HPaulson/ha-person-card)
+For a custom layout, install [Dynamic Entity Card](https://github.com/HPaulson/ha-dynamic-entity-card)
 according to its instructions. Add a Manual card and paste
 [the liturgical example](../examples/dynamic-entity-card.yaml). Replace the
 Today sensor ID throughout the example with your own. Dynamic Entity Card

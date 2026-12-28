@@ -11,6 +11,7 @@
 5. Push the tag. The release workflow verifies the version and runs the
    checks before attaching `liturgical_calendar.zip` to the GitHub release.
 
-HACS installs the ZIP asset. To install manually, extract it into
+HACS installs the integration from the tagged repository. For a manual install,
+extract `liturgical_calendar.zip` into
 `custom_components/liturgical_calendar/` in the Home Assistant configuration
 directory and restart Home Assistant.
